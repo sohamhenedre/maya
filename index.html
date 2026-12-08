@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🌻</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #422006;
+  }
+
+  /* Page 1: Aesthetic Sunflower Intro */
+  #page1 {
+    text-align: center;
+    padding: 30px;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(202, 138, 4, 0.15);
+    border: 2px solid #fde047;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    z-index: 10;
+  }
+
+  .sunflower-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.4rem;
+    color: #854d0e;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #713f12;
+  }
+
+  button {
+    background: #eab308;
+    color: #422006;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  button:hover {
+    background: #ca8a04;
+    color: #fff;
+    transform: scale(1.05);
+  }
+
+  /* Page 2: Photo & Bottom Audio Bar */
+  #page2 {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    padding: 25px 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .photo-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-height: 78vh;
+    animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .photo-container img {
+    max-width: 92%;
+    max-height: 75vh;
+    border-radius: 18px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 12px 35px rgba(66, 32, 6, 0.2);
+    object-fit: contain;
+  }
+
+  .audio-bar {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(133, 77, 14, 0.15);
+    border: 1.5px solid #fde047;
+    z-index: 10;
+  }
+
+  audio {
+    width: 100%;
+    height: 36px;
+    outline: none;
+  }
+
+  /* Falling Sunflowers */
+  .falling-sunflower {
+    position: fixed;
+    top: -50px;
+    font-size: 26px;
+    pointer-events: none; /* Ensures clicks pass right through to the photo/audio */
+    z-index: 20;
+    animation: fallAndFade linear forwards;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes popUp {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes fallAndFade {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateY(85vh) rotate(360deg);
+      opacity: 0; /* Disappears cleanly so the photo stays unobstructed */
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- First Page -->
+  <div id="page1">
+    <div class="sunflower-icon">🌻</div>
+    <h1>A Little Something For You</h1>
+    <!-- Customize your message below -->
+    <p>Just like a sunflower always finds the light, your presence makes everything brighter. Tap below whenever you're ready.</p>
+    <button onclick="openSurprise()">Open It ✨</button>
+  </div>
+
+  <!-- Second Page -->
+  <div id="page2">
+    <div class="photo-container">
+      <img src="photo.jpg" alt="Memory">
+    </div>
+    <div class="audio-bar">
+      <audio id="voiceNote" controls>
+        <source src="audio.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+    </div>
+  </div>
+
+<script>
+  function openSurprise() {
+    const p1 = document.getElementById('page1');
+    const p2 = document.getElementById('page2');
+    
+    p1.style.opacity = '0';
+    p1.style.transform = 'scale(0.9)';
+    
+    setTimeout(() => {
+      p1.style.display = 'none';
+      p2.style.display = 'flex';
+      setTimeout(() => { p2.style.opacity = '1'; }, 50);
+    }, 500);
+  }
+
+  const audio = document.getElementById('voiceNote');
+  let hasRained = false;
+
+  // Triggers the sunflower rain as soon as she presses Play
+  audio.addEventListener('play', () => {
+    if (!hasRained) {
+      hasRained = true; // Runs once so it doesn't block her view repeatedly
+      triggerSunflowerRain();
+    }
+  });
+
+  function triggerSunflowerRain() {
+    const totalFlowers = 35; // Number of sunflowers
+    for (let i = 0; i < totalFlowers; i++) {
+      setTimeout(() => {
+        const flower = document.createElement('div');
+        flower.classList.add('falling-sunflower');
+        flower.innerText = '🌻';
+        
+        // Random horizontal position and fall speed
+        flower.style.left = Math.random() * 95 + 'vw';
+        const duration = Math.random() * 2 + 2.5; // 2.5s to 4.5s
+        flower.style.animationDuration = duration + 's';
+        flower.style.fontSize = (Math.random() * 14 + 20) + 'px';
+
+        document.body.appendChild(flower);
+
+        // Remove element completely from screen once animation finishes
+        setTimeout(() => {
+          flower.remove();
+        }, duration * 1000);
+      }, i * 120); // Staggers the rain smoothly
+    }
+  }
+</script>
+
+</body>
+</html>
